@@ -2,7 +2,13 @@
 
 #Здесь задаётся путь в игре
 
-gm="${GAME:-$HOME/.local/share/anime-game-launcher/Genshin Impact}"
+gm="${1:-${GAME:-$HOME/.local/share/anime-game-launcher/Genshin Impact}}"
+# Если передан каталог с играми, находим внутри него каталог игры
+if [ ! -d "$gm/GenshinImpact_Data" ]; then
+    for sub in "$gm"/*/; do
+        [ -d "${sub}GenshinImpact_Data" ] && { gm="${sub%/}"; break; }
+    done
+fi
 
 ###
 
